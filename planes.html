@@ -95,7 +95,7 @@
       <div class="hero">
         <div><h1>Cada etapa de tu consulta tiene su plan</h1>
         <p class="sub"><span id="hero-prueba">Prueba gratis 14 días los planes Esencial y Profesional, sin tarjeta. </span>Precios mensuales en pesos chilenos, más IVA. Te das de baja cuando quieras.</p></div>
-        <div class="banner" id="banner-fundadores" role="note"><span class="dot" aria-hidden="true"></span><span><b>Socios fundadores:</b> <span id="banner-fundadores-texto">los primeros 30 tienen 3 meses gratis repartidos en el año y su tarifa congelada por 12 meses.</span></span></div>
+        <div class="banner" id="banner-fundadores" role="note"><span class="dot" aria-hidden="true"></span><span><b>Acceso anticipado:</b> <span id="banner-fundadores-texto">los primeros 30 tienen 3 meses gratis repartidos en el año y su tarifa congelada por 12 meses.</span></span></div>
       </div>
 
       <div class="planes" id="planes">
@@ -281,6 +281,18 @@
     });
     window.__calcular = function () { Object.keys(def).forEach(function (id) { var i = document.getElementById("n-" + id); if (i && Number(i.value) < def[id].min()) i.value = def[id].min(); calcular(id, false); }); };
     window.__calcular();
+  })();
+</script>
+<script>
+  // Si la persona llegó con ?utm_source=..., se conserva en los enlaces hacia el registro (así sabemos de dónde viene).
+  (function () {
+    var utm = (new URLSearchParams(window.location.search).get("utm_source") || "").trim().toLowerCase();
+    if (!/^[a-z0-9._-]{1,40}$/.test(utm)) return;
+    var enlaces = document.querySelectorAll('a[href^="registro.html"]');
+    for (var i = 0; i < enlaces.length; i++) {
+      var h = enlaces[i].getAttribute("href");
+      enlaces[i].setAttribute("href", h + (h.indexOf("?") >= 0 ? "&" : "?") + "utm_source=" + encodeURIComponent(utm));
+    }
   })();
 </script>
 </body>

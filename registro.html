@@ -26,6 +26,9 @@
     if (/^sol-\d{10,15}-[a-f0-9]{6}$/.test(sid)) partes.push("solicitud=" + encodeURIComponent(sid));
     if (/^[a-f0-9]{32,80}$/.test(verificar)) partes.push("verificar=" + encodeURIComponent(verificar));
     if (plan === "esencial" || plan === "profesional" || plan === "equipo" || plan === "espacio") partes.push("plan=" + plan);
+    // De dónde llegó la persona (ej. ?utm_source=instagram): solo minúsculas, números, punto, guion y guion bajo (máx. 40).
+    var utm = (q.get("utm_source") || "").trim().toLowerCase();
+    if (/^[a-z0-9._-]{1,40}$/.test(utm)) partes.push("utm_source=" + encodeURIComponent(utm));
     var f = document.createElement("iframe");
     f.src = BASE_APP_URL + "?" + partes.join("&");
     f.title = "Formulario de registro de PrenoBooking";

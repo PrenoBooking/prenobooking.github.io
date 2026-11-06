@@ -496,5 +496,17 @@
     })();
   })();
 </script>
+<script>
+  // Si la persona llegó con ?utm_source=..., se conserva en los enlaces hacia el registro (así sabemos de dónde viene).
+  (function () {
+    var utm = (new URLSearchParams(window.location.search).get("utm_source") || "").trim().toLowerCase();
+    if (!/^[a-z0-9._-]{1,40}$/.test(utm)) return;
+    var enlaces = document.querySelectorAll('a[href^="registro.html"]');
+    for (var i = 0; i < enlaces.length; i++) {
+      var h = enlaces[i].getAttribute("href");
+      enlaces[i].setAttribute("href", h + (h.indexOf("?") >= 0 ? "&" : "?") + "utm_source=" + encodeURIComponent(utm));
+    }
+  })();
+</script>
 </body>
 </html>
