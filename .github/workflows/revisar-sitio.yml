@@ -1,0 +1,23 @@
+name: Revisar sitio
+
+# Después de cada publicación (espera a que GitHub Pages termine), una vez al día y cuando lo pidas a mano.
+# Si algo falla, el workflow queda en rojo y GitHub te avisa por correo.
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  schedule:
+    - cron: "17 12 * * *"   # todos los días, ~9:17 de Chile
+  workflow_dispatch:
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Esperar a que se propague la publicación
+        if: github.event_name == 'workflow_run'
+        run: sleep 45
+      - name: Revisar páginas y servidor
+        run: bash .github/scripts/revisar-sitio.sh
