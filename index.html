@@ -65,6 +65,7 @@
     h1 em{font-style:normal;color:var(--verde-claro)}
     .hero .sub{font-size:17px;color:var(--suave);max-width:520px;margin-top:18px}
     .hero .acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .hero .prueba{margin-top:14px;font-size:14px;font-weight:700;color:var(--verde)}
     .hero .pacientes{margin-top:20px;font-size:14px;color:var(--suave)}
     .hero .pacientes a{font-weight:700;color:var(--verde);text-decoration:none} .hero .pacientes a:hover{text-decoration:underline}
     @media (max-width:900px){.hero{padding-top:28px} .hero .wrap{grid-template-columns:minmax(0,1fr);gap:30px}}
@@ -226,6 +227,7 @@
             <a class="btn primario" href="registro.html">Crear mi cuenta</a>
             <a class="btn borde" href="#funciones">Ver lo que hace</a>
           </div>
+          <p class="prueba" id="hero-prueba" hidden></p>
           <p class="pacientes">¿Buscas terapeuta? <a href="especialistas.html">Encuentra a tu especialista →</a></p>
         </div>
         <div class="maqueta" aria-hidden="true">
@@ -451,6 +453,8 @@
       if (pr && entero(pr.espacioBase, 1000, 2000000)) $("h-espacio").textContent = pesos(pr.espacioBase);
       if (c.pruebaActiva === true && entero(c.pruebaDias, 1, 60)) {
         $("cierre-nota").textContent = "Prueba gratis " + plural(c.pruebaDias, "día", "días") + " los planes Esencial y Profesional. Sin comisión por sesión.";
+        $("hero-prueba").textContent = plural(c.pruebaDias, "día", "días") + " gratis, sin tarjeta. No pagas nada durante la prueba.";
+        $("hero-prueba").hidden = false;
       }
       var f = c.fundadores;
       if (f && f.activa === true && f.hayCupos === true && entero(f.cupos, 1, 500)) {
