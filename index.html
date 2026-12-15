@@ -150,6 +150,8 @@
     .escalera{display:grid;gap:10px}
     .escalon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:var(--blanco);border-left:8px solid var(--c);border-radius:0 14px 14px 0;padding:14px 18px;margin-left:calc(var(--i) * 5.5%);text-decoration:none}
     .escalon:hover{background:#F8FCFB}
+    .grupo-planes{margin:26px 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+    .titulo + .grupo-planes{margin-top:4px}
     .escalon .q{font-size:13.5px;color:var(--suave)}
     .escalon .p{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;color:var(--pino);letter-spacing:-.02em;grid-row:1/3;grid-column:2;text-align:right;line-height:1.1}
     .escalon .p small{display:block;font-size:11.5px;font-weight:400;color:var(--suave);letter-spacing:0}
@@ -365,13 +367,17 @@
         <div class="titulo">
           <span class="eyebrow">Planes</span>
           <h2 id="t-planes">Crece a tu ritmo</h2>
-          <p>Empiezas con lo básico y subes de escalón cuando tu consulta lo pide. Precios mensuales en pesos chilenos, más IVA.</p>
+          <p>Si atiendes por tu cuenta, empiezas con lo básico y subes de escalón cuando tu consulta lo pide. Si trabajas en equipo o tienes un centro, hay un plan para eso. Precios mensuales en pesos chilenos, más IVA.</p>
         </div>
-        <div class="escalera">
+        <p class="grupo-planes" id="g-consulta">Para tu consulta</p>
+        <div class="escalera" role="group" aria-labelledby="g-consulta">
           <a class="escalon" href="planes.html#plan-esencial" style="--i:0;--c:#99F6E4"><span class="nom">Primeros pasos<em>Plan Esencial</em></span><span class="q">Agenda online, cobro de cada sesión y Google Calendar.</span><span class="p"><span id="h-esencial">$14.900</span><small>+ IVA al mes</small></span></a>
           <a class="escalon" href="planes.html#plan-profesional" style="--i:1;--c:#2DD4BF"><span class="nom">Consulta propia<em>Plan Profesional</em></span><span class="q">Notas, métricas y boleta de honorarios asistida.</span><span class="p"><span id="h-profesional">$24.900</span><small>+ IVA al mes</small></span></a>
-          <a class="escalon" href="planes.html#plan-equipo" style="--i:2;--c:#0D9488"><span class="nom">Equipo<em>Plan Equipo</em></span><span class="q">Una cuenta para administrar a todo tu equipo.</span><span class="p"><span id="h-equipo">$19.900</span><small>+ IVA por especialista (mínimo 3)</small></span></a>
-          <a class="escalon" href="planes.html#plan-espacio" style="--i:3;--c:#0F766E"><span class="nom">Centro<em>Plan Espacio</em></span><span class="q">Salas, packs y cobro por uso para tu centro.</span><span class="p"><span id="h-espacio">$29.900</span><small>+ IVA al mes, con 4 salas</small></span></a>
+        </div>
+        <p class="grupo-planes" id="g-equipos">Para equipos y centros</p>
+        <div class="escalera" role="group" aria-labelledby="g-equipos">
+          <a class="escalon" href="planes.html#plan-equipo" style="--i:0;--c:#0D9488"><span class="nom">Equipo<em>Plan Equipo</em></span><span class="q">Una cuenta para administrar a todo tu equipo.</span><span class="p"><span id="h-equipo">$19.900</span><small>+ IVA al mes por especialista, mínimo 3</small></span></a>
+          <a class="escalon" href="planes.html#plan-espacio" style="--i:0;--c:#0F766E"><span class="nom">Centro<em>Plan Espacio</em></span><span class="q">Salas, packs y cobro por uso para tu centro.</span><span class="p"><span id="h-espacio">$29.900</span><small>+ IVA al mes, con 4 salas</small></span></a>
         </div>
         <div class="cierre">
           <a class="btn primario" href="registro.html">Crear mi cuenta</a>
