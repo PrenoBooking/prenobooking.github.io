@@ -29,6 +29,7 @@ pagina "registro.html"      "Crea tu cuenta"
 pagina "reservar.html"      "Reserva tu hora"
 pagina "terminos.html"      "Términos del Servicio"
 pagina "privacidad.html"    "Política de Privacidad"
+pagina "404.html"          "No encontramos esta página"
 api "directorio" '.ok == true and (.especialistas | type == "array")'
 api "config"     '.ok == true and (.planes | type == "array")'
 
